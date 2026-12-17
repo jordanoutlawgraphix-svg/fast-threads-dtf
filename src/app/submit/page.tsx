@@ -34,6 +34,11 @@ const EMPTY_ITEM: SubmissionItemData = {
 
 export default function SubmitJobPage() {
   const [invoiceNumber, setInvoiceNumber] = useState('')
+  // Coming from the Not Submitted list: the invoice number is already filled in.
+  useEffect(() => {
+    const n = new URLSearchParams(window.location.search).get('invoice')
+    if (n && /^[0-9]{3,8}$/.test(n)) setInvoiceNumber(`#${n}`)
+  }, [])
   const [locationId, setLocationId] = useState(LOCATIONS[0].id)
   const [submitterName, setSubmitterName] = useState('')
   const [notes, setNotes] = useState('')

@@ -8,6 +8,7 @@ import * as store from '@/lib/store'
 const navItems = [
   { href: '/', label: 'Dashboard' },
   { href: '/submit', label: 'Submit Job' },
+  { href: '/missing', label: 'Not Submitted' },
   { href: '/queue', label: 'Print Queue' },
   { href: '/batch', label: 'Batches' },
   { href: '/history', label: 'History' },
